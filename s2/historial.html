@@ -13,28 +13,35 @@
 
     <main class="main-wrapper">
         <div class="container">
-            <h2>Registros y Comparativa</h2>
+            <h2>Registros</h2>
 
-            <div class="filtros-barra">
-                <button type="button" class="filtro-btn activo" data-filtro="todas">Todas</button>
-                <button type="button" class="filtro-btn" data-filtro="ok">En presupuesto</button>
-                <button type="button" class="filtro-btn" data-filtro="exceso">Pasadas</button>
-                <select id="filtroPresupuestoSelect" class="filtro-select">
-                    <option value="todos">Todos los presupuestos</option>
+            <div class="control-barra">
+                <label for="tipoFechaSelect" class="control-label">Ver fecha:</label>
+                <select id="tipoFechaSelect" class="control-select">
+                    <option value="todas">Todas las fechas</option>
+                    <option value="dia">Día específico</option>
+                    <option value="mes">Mes específico</option>
+                    <option value="anio">Año específico</option>
+                </select>
+
+                <input type="date" id="inputFiltroDia" class="control-select fecha-input oculto">
+                <input type="month" id="inputFiltroMes" class="control-select fecha-input oculto">
+                <select id="selectFiltroAnio" class="control-select fecha-input oculto"></select>
+            </div>
+
+            <div class="control-barra">
+                <label for="agruparPorSelect" class="control-label">Dividir por:</label>
+                <select id="agruparPorSelect" class="control-select">
+                    <option value="ninguno">Sin dividir</option>
+                    <option value="dia">Día</option>
+                    <option value="mes">Mes</option>
+                    <option value="anio">Año</option>
                 </select>
             </div>
 
-            <div id="resumenComparativa" class="resumen-comparativa"></div>
+            <div id="resumenCompras" class="resumen-compras"></div>
 
             <ul id="listaHistorial"></ul>
-
-            <div class="seccion-presupuestos">
-                <div class="seccion-header">
-                    <h3>Presupuestos (Comparativa por Periodo)</h3>
-                    <button type="button" id="togglePresupuestosBtn" class="btn-mini">Ocultar / Ver</button>
-                </div>
-                <div id="listaPresupuestos" class="lista-presupuestos"></div>
-            </div>
 
             <div class="footer-retorno">
                 <a href="presupuesto.html" class="btn-secundario">Configurar Presupuesto</a>

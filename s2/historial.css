@@ -47,48 +47,36 @@ body {
     box-sizing: border-box;
 }
 
-h2, h3 {
+h2 {
     margin-top: 0;
+    text-align: center;
     color: #eab308;
     font-weight: 500;
 }
 
-h2 {
-    text-align: center;
-}
-
-h3 {
-    margin-bottom: 0;
-    font-size: 1rem;
-}
-
-.filtros-barra {
+.control-barra {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 14px;
-}
-
-.filtro-btn {
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
     background-color: #18181b;
-    color: #d4d4d8;
-    border: 1px solid #3f3f46;
-    padding: 7px 10px;
+    border: 1px solid #27272a;
     border-radius: 6px;
+    padding: 8px 10px;
+}
+
+.control-label {
     font-size: 0.82rem;
+    color: #d4d4d8;
     font-weight: 600;
-    cursor: pointer;
+    white-space: nowrap;
 }
 
-.filtro-btn.activo {
-    background-color: #eab308;
-    color: #050505;
-    border-color: #eab308;
-}
-
-.filtro-select {
+.control-select {
     flex: 1;
-    min-width: 150px;
+    min-width: 130px;
     background-color: #18181b;
     color: #f3f4f6;
     border: 1px solid #3f3f46;
@@ -98,15 +86,25 @@ h3 {
     outline: none;
 }
 
-.filtro-select:focus {
+.control-select:focus {
     border-color: #eab308;
 }
 
-.resumen-comparativa {
+.fecha-input {
+    color-scheme: dark;
+    min-width: 135px;
+}
+
+.oculto {
+    display: none !important;
+}
+
+.resumen-compras {
     background-color: #18181b;
     border: 1px solid #27272a;
     border-radius: 6px;
     padding: 10px 12px;
+    margin-top: 4px;
     margin-bottom: 14px;
     font-size: 0.85rem;
     color: #d4d4d8;
@@ -116,7 +114,7 @@ h3 {
     flex-wrap: wrap;
 }
 
-.resumen-comparativa strong {
+.resumen-compras strong {
     color: #eab308;
 }
 
@@ -126,6 +124,40 @@ ul {
     margin: 0 0 18px 0;
     max-height: 55vh;
     overflow-y: auto;
+}
+
+.grupo-historial {
+    margin-bottom: 14px;
+}
+
+.grupo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #141417;
+    border-left: 3px solid #eab308;
+    border-top: 1px solid #27272a;
+    border-right: 1px solid #27272a;
+    border-bottom: 1px solid #27272a;
+    padding: 7px 10px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    font-size: 0.84rem;
+}
+
+.grupo-titulo {
+    color: #eab308;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.grupo-meta {
+    color: #d4d4d8;
+    font-size: 0.8rem;
+}
+
+.grupo-meta strong {
+    color: #f97316;
 }
 
 li.item-historial {
@@ -203,65 +235,6 @@ li.item-historial.exceso-fila {
     color: #fca5a5;
 }
 
-.seccion-presupuestos {
-    background-color: #18181b;
-    border: 1px solid #27272a;
-    border-radius: 8px;
-    padding: 12px;
-}
-
-.seccion-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-}
-
-.btn-mini {
-    background-color: #27272a;
-    color: #eab308;
-    border: 1px solid #3f3f46;
-    padding: 5px 10px;
-    border-radius: 5px;
-    font-size: 0.78rem;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.lista-presupuestos {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.tarjeta-presupuesto {
-    background-color: #121212;
-    border: 1px solid #27272a;
-    border-radius: 6px;
-    padding: 10px 12px;
-    font-size: 0.84rem;
-}
-
-.tarjeta-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-}
-
-.badge-tag {
-    font-size: 0.72rem;
-    padding: 2px 7px;
-    border-radius: 4px;
-    background-color: #27272a;
-    color: #eab308;
-    font-weight: 600;
-}
-
-.badge-exceso {
-    color: #f97316;
-}
-
 .mensaje-estado {
     text-align: center;
     padding: 10px;
@@ -312,9 +285,4 @@ li.item-historial.exceso-fila {
     color: #050505;
     background-color: #eab308;
     border-color: #eab308;
-}
-.acciones-presupuesto {
-    display: flex;
-    align-items: center;
-    gap: 6px;
 }
