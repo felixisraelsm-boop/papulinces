@@ -2,17 +2,77 @@ const texto = document.getElementById('nombreInput');
 const boton = document.getElementById('agregarBtn');
 const lista = document.getElementById('listaNombres');
 const total = document.getElementById('totalGeneral');
-const guardarBtn = document.getElementById('guardarListaBtn'); // Referencia al botón
+const guardarBtn = document.getElementById('guardarListaBtn');
+const presupuestoWidget = document.getElementById('presupuestoWidget');
+const presupuestoRestanteEl = document.getElementById('presupuestoRestante');
+const avisoPlazoEl = document.getElementById('avisoPlazo');
+
+let presupuestoActivo = null;
+
+function verificarPlazoPresupuesto() {
+    if (!presupuestoActivo || !presupuestoActivo.fecha_fin) {
+        avisoPlazoEl.style.display = 'none';
+        return;
+    }
+
+    if (Date.now() > new Date(presupuestoActivo.fecha_fin).getTime()) {
+        const fechaFinStr = new Date(presupuestoActivo.fecha_fin).toLocaleDateString('es-MX', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+        avisoPlazoEl.style.display = 'block';
+        avisoPlazoEl.innerHTML = `
+            <strong>⚠️ Plazo vencido:</strong> Tu presupuesto de <strong>$${Number(presupuestoActivo.monto_inicial).toFixed(2)}</strong> terminó el <strong>${fechaFinStr}</strong>.
+        `;
+    } else {
+        avisoPlazoEl.style.display = 'none';
+    }
+}
+
+function actualizarPresupuestoEnTiempoReal(sumaActual) {
+    if (!presupuestoActivo) {
+        presupuestoWidget.classList.remove('excedido');
+        presupuestoRestanteEl.textContent = 'Sin definir';
+        return;
+    }
+
+    const disponibleBase = parseFloat(presupuestoActivo.monto_inicial) - parseFloat(presupuestoActivo.total_gastado || 0);
+    const restante = disponibleBase - sumaActual;
+
+    if (restante < 0) {
+        presupuestoWidget.classList.add('excedido');
+        presupuestoRestanteEl.textContent = `-$${Math.abs(restante).toFixed(2)} (Te pasaste)`;
+    } else {
+        presupuestoWidget.classList.remove('excedido');
+        presupuestoRestanteEl.textContent = `$${restante.toFixed(2)}`;
+    }
+}
+
+function cargarPresupuestoActivo() {
+    fetch('http://localhost:3000/api/presupuestos')
+        .then(res => res.json())
+        .then(data => {
+            presupuestoActivo = data.activo || null;
+            verificarPlazoPresupuesto();
+            sumarTotal();
+        })
+        .catch(() => {
+            presupuestoActivo = null;
+            sumarTotal();
+        });
+}
 
 function sumarTotal() {
     let suma = 0;
     const subs = document.querySelectorAll('.subtotal-texto');
-    
+
     subs.forEach(sub => {
         suma += parseFloat(sub.getAttribute('data-valor')) || 0;
     });
 
     total.textContent = `$${suma.toFixed(2)}`;
+    actualizarPresupuestoEnTiempoReal(suma);
 }
 
 function agregar() {
@@ -79,7 +139,7 @@ function agregar() {
 
         sub.setAttribute('data-valor', s);
         sub.textContent = `$${s.toFixed(2)}`;
-        
+
         sumarTotal();
     }
 
@@ -99,7 +159,6 @@ function agregar() {
     texto.focus();
 }
 
-// Función para enviar el total a Node.js y XAMPP
 function guardarListaEnDB() {
     const itemsLi = lista.querySelectorAll('li');
 
@@ -126,8 +185,8 @@ function guardarListaEnDB() {
             alert("Hubo un error al guardar: " + data.error);
         } else {
             alert("¡Total de la lista guardado en el historial con su fecha!");
-            lista.innerHTML = ''; 
-            sumarTotal(); 
+            lista.innerHTML = '';
+            cargarPresupuestoActivo();
         }
     })
     .catch(error => {
@@ -144,7 +203,8 @@ texto.addEventListener('keypress', function(e) {
     }
 });
 
-// ¡Vinculamos el clic del botón aquí!
 if (guardarBtn) {
     guardarBtn.addEventListener('click', guardarListaEnDB);
 }
+
+cargarPresupuestoActivo();

@@ -253,3 +253,53 @@ li {
     background-color: #eab308;
     border-color: #eab308;
 }
+.aviso-plazo {
+    background-color: #18181b;
+    border: 1px solid #f97316;
+    color: #fdba74;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    margin-bottom: 14px;
+    line-height: 1.4;
+}
+
+.footer-retorno {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.presupuesto-widget {
+    background-color: #18181b;
+    border: 1px solid #27272a;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 170px;
+}
+
+.presupuesto-label {
+    color: #a1a1aa;
+}
+
+.presupuesto-valor {
+    color: #eab308;
+    font-weight: bold;
+}
+
+.presupuesto-widget.excedido {
+    border-color: #f97316;
+    background-color: #1c120d;
+}
+
+.presupuesto-widget.excedido .presupuesto-valor {
+    color: #f97316;
+}

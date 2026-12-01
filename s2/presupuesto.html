@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahorrometro - Presupuesto</title>
+    <link rel="stylesheet" href="presupuesto.css">
+</head>
+<body>
+    <header class="main-header">
+        <h1>Presupuesto</h1>
+    </header>
+
+    <main class="main-wrapper">
+        <div class="container">
+            <h2>Configurar Presupuesto</h2>
+
+            <form id="presupuestoForm" class="form-presupuesto">
+                <div class="campo">
+                    <label for="montoInput">Monto disponible ($)</label>
+                    <input type="number" id="montoInput" step="0.01" min="0.01" placeholder="Ej. 1500.00" required>
+                </div>
+
+                <div class="fila-duracion">
+                    <div class="campo">
+                        <label for="duracionInput">¿Por cuánto tiempo?</label>
+                        <input type="number" id="duracionInput" min="1" step="1" placeholder="Ej. 7" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="unidadSelect">Unidad</label>
+                        <select id="unidadSelect">
+                            <option value="dias">Días</option>
+                            <option value="semanas">Semanas</option>
+                            <option value="meses">Meses</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-principal">Guardar Presupuesto</button>
+            </form>
+
+            <div id="estadoActual" class="estado-presupuesto"></div>
+<div id="estadoActual" class="estado-presupuesto"></div>
+
+            <h3 style="color: #eab308; font-size: 1rem; margin: 18px 0 8px;">Historial de Presupuestos</h3>
+            <div id="historialPresupuestos" class="historial-presupuestos"></div>
+            
+            <div class="footer-retorno">
+                <a href="ahorrometro.html" class="btn-secundario">Ir a la Lista</a>
+                <a href="menu.html" class="btn-volver-abajo">← Volver al Menú</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="presupuesto.js"></script>
+</body>
+</html>
