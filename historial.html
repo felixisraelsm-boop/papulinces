@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahorrometro - Historial</title>
+    <link rel="stylesheet" href="historial.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <header class="main-header">
+        <h1>Historial de Compras</h1>
+    </header>
+
+    <main class="main-wrapper">
+        <div class="container">
+            <h2>Registros y Comparativa</h2>
+
+            <div class="filtros-barra">
+                <button type="button" class="filtro-btn activo" data-filtro="todas">Todas</button>
+                <button type="button" class="filtro-btn" data-filtro="ok">En presupuesto</button>
+                <button type="button" class="filtro-btn" data-filtro="exceso">Pasadas</button>
+                <select id="filtroPresupuestoSelect" class="filtro-select">
+                    <option value="todos">Todos los presupuestos</option>
+                </select>
+            </div>
+
+            <div id="resumenComparativa" class="resumen-comparativa"></div>
+
+            <ul id="listaHistorial"></ul>
+
+            <div class="seccion-presupuestos">
+                <div class="seccion-header">
+                    <h3>Presupuestos (Comparativa por Periodo)</h3>
+                    <button type="button" id="togglePresupuestosBtn" class="btn-mini">Ocultar / Ver</button>
+                </div>
+                <div id="listaPresupuestos" class="lista-presupuestos"></div>
+            </div>
+
+            <div class="footer-retorno">
+                <a href="presupuesto.html" class="btn-secundario">Configurar Presupuesto</a>
+                <a href="menu.html" class="btn-volver-abajo">← Volver al Menú</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="historial.js"></script>
+</body>
+</html>
